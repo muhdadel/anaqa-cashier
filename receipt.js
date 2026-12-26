@@ -1,4 +1,4 @@
-// Draws the receipt, turns it into a PDF, and packs it into a link. No library and no server.
+// Draws the receipt, and turns it into a PDF. No library and no server.
 const Receipt = (() => {
   const INK = '#3A0E1A', SOFT = '#7A666B', THANKS = 'شكراً لاختيارك أناقة', INSTA = '@anaqaformalwear';
   const money = n => Number(n).toLocaleString('en-US') + ' EGP';
@@ -10,15 +10,7 @@ const Receipt = (() => {
     return { sub, off, total: sub - off, pieces: s.lines.reduce((a, l) => a + l.qty, 0) };
   };
 
-  // The link holds the receipt itself, after the #, which browsers do not send to the server. No phone number in it.
-  function pack(s, set) {
-    const t = totals(s);
-    const a = [1, s.receipt, s.date, s.time, s.name || '', s.pay, t.off, s.lines.map(l => [l.product, l.size, l.qty, l.price]), s.status === 'Cancelled' ? 1 : 0];
-    if (set && (set.thanks !== THANKS || set.instagram !== INSTA)) a.push(set.thanks, set.instagram);
-    const bytes = new TextEncoder().encode(JSON.stringify(a));
-    let b = ''; bytes.forEach(x => b += String.fromCharCode(x));
-    return btoa(b).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  }
+  // Reads the receipt links that the first version sent, so they keep opening. New receipts go out as PDF files.
   function unpack(h) {
     const b = atob(h.replace(/-/g, '+').replace(/_/g, '/'));
     const a = JSON.parse(new TextDecoder().decode(Uint8Array.from(b, c => c.charCodeAt(0))));
@@ -95,5 +87,5 @@ const Receipt = (() => {
     const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 60000);
   }
-  return { totals, pack, unpack, canvas, pdf, save, money, THANKS, INSTA };
+  return { totals, unpack, canvas, pdf, save, money, THANKS, INSTA };
 })();
