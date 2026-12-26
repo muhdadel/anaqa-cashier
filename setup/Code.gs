@@ -81,14 +81,15 @@ function live_(r) { return String(r['Status']) !== 'Cancelled'; }
 
 function left_(ss) {
   var st = table_(ss, 'Stock', 'Code'), sa = table_(ss, 'Sales', 'Receipt'), lg = table_(ss, 'Stock log', 'Code');
-  var sold = {}, moved = {}, left = {};
+  var sold = {}, moved = {}, left = {}, raw = {};
   sa.rows.forEach(function (r) { if (live_(r)) sold[r['Code']] = (sold[r['Code']] || 0) + (Number(r['Quantity']) || 0); });
   lg.rows.forEach(function (r) { moved[r['Code']] = (moved[r['Code']] || 0) + (Number(r['Change']) || 0); });
   st.rows.forEach(function (r) {
-    var c = r['Code'], known = r['Opening stock'] !== '' || c in moved;
-    left[c] = known ? (Number(r['Opening stock']) || 0) + (moved[c] || 0) - (sold[c] || 0) : null;
+    var c = r['Code'];
+    raw[c] = (Number(r['Opening stock']) || 0) + (moved[c] || 0) - (sold[c] || 0);
+    left[c] = String(r['Track stock']).trim().toLowerCase() === 'yes' ? raw[c] : null; // null: not tracked, always sells
   });
-  return { st: st, sa: sa, lg: lg, sold: sold, left: left };
+  return { st: st, sa: sa, lg: lg, raw: raw, left: left };
 }
 
 var OPS = {
@@ -118,16 +119,23 @@ var OPS = {
     if (phone) { SpreadsheetApp.flush(); customer_(ss, phone, '', null); }
   },
 
-  // mode "set": this many pieces are here now. mode "add": this many more arrived.
+  // Writing a count also starts tracking. mode "set": this many pieces are here now. mode "add": this many more arrived.
   stock: function (ss, op) {
     var s = left_(ss), sku = String(op.sku), q = num_(op.qty, 'quantity');
     if (s.lg.rows.some(function (r) { return r['ID'] === op.id; })) return;
     if (!(sku in s.left)) throw new Error('Unknown item ' + sku);
     var row = s.st.rows.filter(function (r) { return r['Code'] === sku; })[0];
-    var before = s.left[sku], real = before === null ? -(s.sold[sku] || 0) : before;
+    var before = s.left[sku], real = s.raw[sku];
     var after = op.mode === 'add' && before !== null ? before + q : q;
     append_(s.lg, [{ 'Date': day_(op.date), 'Time': text_(op.time, 5), 'Code': sku, 'Product': row['Product'] + ' ' + row['Size'],
       'Action': op.mode === 'add' ? 'Added' : 'Counted', 'Change': after - real, 'Left after': after, 'ID': op.id }], ['Time']);
+    s.st.sh.getRange(row._row, s.st.col['Track stock'] + 1).setValue('Yes');
+  },
+
+  // These items sell without a count from now on.
+  untrack: function (ss, op) {
+    var t = table_(ss, 'Stock', 'Code');
+    t.rows.forEach(function (r) { if (op.skus.indexOf(r['Code']) >= 0 && r['Track stock'] !== 'No') t.sh.getRange(r._row, t.col['Track stock'] + 1).setValue('No'); });
   },
 
   // Adds new sizes, or updates the price and name of ones that exist.
@@ -143,7 +151,7 @@ var OPS = {
     fresh.forEach(function (p, i) {
       var row = t.next + i;
       if (row > t.sh.getMaxRows()) t.sh.insertRowsAfter(t.sh.getMaxRows(), 50);
-      var put = { 'Code': p.sku, 'Product': p.product, 'Category': p.category, 'Size': p.size, 'Price (EGP)': p.price, 'Photo': p.photo };
+      var put = { 'Code': p.sku, 'Product': p.product, 'Category': p.category, 'Size': p.size, 'Price (EGP)': p.price, 'Track stock': 'No', 'Photo': p.photo };
       for (var h in put) t.sh.getRange(row, t.col[h] + 1).setValue(put[h]);
       ['Added or corrected', 'Sold', 'Left now', 'Alert'].forEach(function (h) {
         if (row > 2 && h in t.col) t.sh.getRange(2, t.col[h] + 1).copyTo(t.sh.getRange(row, t.col[h] + 1));
@@ -194,6 +202,6 @@ function state_(ss) {
     }),
     sales: sales,
     settings: { shop: String(set['Shop name'] || 'Anaqa'), instagram: String(set['Instagram'] || ''), thanks: String(set['Receipt thank-you line'] || ''),
-      message: String(set['WhatsApp message'] || '{link}'), low: Number(set['Low stock alert at']) || 0, dummy: /^yes$/i.test(String(set['Stock numbers are dummy'] || '').trim()), pays: pays }
+      message: String(set['WhatsApp message'] || '{link}'), low: Number(set['Low stock alert at']) || 0, pays: pays }
   };
 }

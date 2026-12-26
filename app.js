@@ -15,13 +15,13 @@ const phoneOnly = () => navigator.userAgentData ? navigator.userAgentData.mobile
 const AR = {
   Sell: 'بيع', Stock: 'المخزون', Sales: 'المبيعات', Settings: 'الإعدادات', 'Search items': 'دوّر على قطعة', All: 'الكل', 'Not connected': 'مش متوصل', Saved: 'اتحفظ', Offline: 'مفيش نت', 'to send': 'لسه هيتبعت',
   'Sales are saved on this device only, until you connect the Google Sheet.': 'المبيعات محفوظة على الجهاز ده بس، لحد ما توصّل جوجل شيت.', Connect: 'وصّل',
-  Size: 'المقاس', Quantity: 'الكمية', 'Price for one': 'سعر القطعة', 'Add to sale': 'أضف للبيع', left: 'فاضل', 'not counted': 'مش معدود', 'none left': 'خلص', 'The stock says this size is finished. You can still sell it if you have it.': 'المخزون بيقول إن المقاس ده خلص. لو القطعة معاك تقدر تبيعها.',
+  Size: 'المقاس', Quantity: 'الكمية', 'Price for one': 'سعر القطعة', 'Add to sale': 'أضف للبيع', left: 'فاضل', 'not tracked': 'من غير عدد', 'none left': 'خلص', 'The stock says this size is finished. You can still sell it if you have it.': 'المخزون بيقول إن المقاس ده خلص. لو القطعة معاك تقدر تبيعها.',
   'New sale': 'بيع جديد', 'Tap an item to start': 'دوس على قطعة عشان تبدأ', 'Discount (EGP)': 'خصم (جنيه)', Payment: 'طريقة الدفع', Customer: 'العميل', 'WhatsApp number': 'رقم الواتساب', Name: 'الاسم', 'Note (optional)': 'ملاحظة (اختياري)', Subtotal: 'المجموع', Total: 'الإجمالي', Discount: 'الخصم', 'Finish sale': 'تم البيع', 'Choose how they paid': 'اختار طريقة الدفع', 'Check the number. Example: 01012345678': 'راجع الرقم. مثال: 01012345678', 'The discount is more than the total': 'الخصم أكبر من الإجمالي', Clear: 'امسح الكل', View: 'عرض', pieces: 'قطعة',
   'Sale saved': 'البيع اتسجل', 'Send receipt on WhatsApp': 'ابعت الإيصال على واتساب', 'Send the PDF file': 'ابعت ملف الـ PDF', 'Download the PDF file': 'نزّل ملف الـ PDF', 'Opens the customer\'s chat with the receipt link written. Press send there.': 'بيفتح شات العميل والرابط مكتوب. دوس إرسال هناك.', 'No WhatsApp number was written for this sale.': 'مفيش رقم واتساب مكتوب للبيع ده.', Close: 'قفل',
   Today: 'النهارده', Receipts: 'إيصالات', 'Pieces sold': 'قطع مباعة', 'No sales yet': 'لسه مفيش مبيعات', 'Download a backup': 'نزّل نسخة احتياطية', 'Cancel this sale': 'الغي البيع', 'Press again to cancel the sale': 'دوس تاني عشان تلغي البيع', Cancelled: 'ملغي', 'The sale is cancelled and the pieces are back in stock': 'البيع اتلغى والقطع رجعت المخزون', waiting: 'مستني', 'Older sales are in the Google Sheet.': 'المبيعات الأقدم في جوجل شيت.',
-  'New item': 'قطعة جديدة', 'Count now': 'العدد دلوقتي', 'More arrived': 'وصل جديد', 'Write how many you have now. Leave a size empty to keep it as it is.': 'اكتب معاك كام دلوقتي. سيب المقاس فاضي لو مش هتغيره.', 'Write how many new pieces came in.': 'اكتب وصل كام قطعة جديدة.', 'Add a size': 'أضف مقاس', Save: 'احفظ', 'Price (EGP)': 'السعر (جنيه)', Category: 'النوع', 'Write a name, a price and at least one size': 'اكتب الاسم والسعر ومقاس واحد على الأقل', 'This item is already in stock': 'القطعة دي موجودة في المخزون', 'One size': 'مقاس واحد',
+  'New item': 'قطعة جديدة', 'Count now': 'العدد دلوقتي', 'More arrived': 'وصل جديد', 'Write how many you have now, and the app starts counting that size. An empty size stays as it is.': 'اكتب معاك كام دلوقتي والعدد هيتابع من هنا. المقاس الفاضي بيفضل زي ما هو.', 'Write how many new pieces came in.': 'اكتب وصل كام قطعة جديدة.', 'Add a size': 'أضف مقاس', Save: 'احفظ', 'Price (EGP)': 'السعر (جنيه)', Category: 'النوع', 'Write a name, a price and at least one size': 'اكتب الاسم والسعر ومقاس واحد على الأقل', 'This item is already in stock': 'القطعة دي موجودة في المخزون', 'One size': 'مقاس واحد',
   'Google Sheet': 'جوجل شيت', 'Web app link from Google': 'رابط الـ Web app من جوجل', Password: 'كلمة السر', 'Connected. Every sale goes to the sheet.': 'متوصل. كل بيع بيروح للشيت.', 'Copy a link for another phone or PC': 'انسخ رابط لموبايل أو كمبيوتر تاني', 'Copied. Send it only to people who work the cashier.': 'اتنسخ. ابعته بس للي شغالين على الكاشير.', Disconnect: 'افصل', 'Connect this device to the Anaqa sheet?': 'توصّل الجهاز ده بشيت أناقة؟', 'WhatsApp on this computer': 'واتساب على الكمبيوتر ده', 'In the browser': 'في المتصفح', 'WhatsApp app': 'برنامج واتساب', 'Get the sheet script': 'افتح كود الشيت',
-  'Checking...': 'بنجرب...', 'This does not look like the link. It starts with https://script.google.com/macros/s/ and ends with /exec': 'الرابط مش مظبوط. لازم يبدأ بـ https://script.google.com/macros/s/ وينتهي بـ /exec', 'This is not the password chosen the first time.': 'دي مش كلمة السر اللي اتختارت أول مرة.', 'Google did not answer as expected. In Deploy, check that "Who has access" is Anyone.': 'جوجل مردّش صح. في Deploy اتأكد إن Who has access مكتوب Anyone.', 'No connection. Check the internet and try again.': 'مفيش اتصال. راجع النت وجرّب تاني.', 'could not be saved in the sheet': 'متسجلش في الشيت', Hide: 'إخفاء', 'The password needs at least 6 letters or numbers.': 'كلمة السر لازم ٦ حروف أو أرقام على الأقل.', 'First time: choose a password. Other devices use the same one.': 'أول مرة: اختار كلمة سر. باقي الأجهزة تستخدم نفس الكلمة.', 'The stock numbers are dummy for now.': 'أرقام المخزون تجريبية دلوقتي.', 'Added': 'اتضاف'
+  'Checking...': 'بنجرب...', 'This does not look like the link. It starts with https://script.google.com/macros/s/ and ends with /exec': 'الرابط مش مظبوط. لازم يبدأ بـ https://script.google.com/macros/s/ وينتهي بـ /exec', 'This is not the password chosen the first time.': 'دي مش كلمة السر اللي اتختارت أول مرة.', 'Google did not answer as expected. In Deploy, check that "Who has access" is Anyone.': 'جوجل مردّش صح. في Deploy اتأكد إن Who has access مكتوب Anyone.', 'No connection. Check the internet and try again.': 'مفيش اتصال. راجع النت وجرّب تاني.', 'could not be saved in the sheet': 'متسجلش في الشيت', Hide: 'إخفاء', 'The password needs at least 6 letters or numbers.': 'كلمة السر لازم ٦ حروف أو أرقام على الأقل.', 'First time: choose a password. Other devices use the same one.': 'أول مرة: اختار كلمة سر. باقي الأجهزة تستخدم نفس الكلمة.', 'Stop tracking this item': 'بطّل متابعة مخزون القطعة دي', 'Stop tracking all items': 'بطّل متابعة كل المخزون', 'Press again to stop tracking': 'دوس تاني للتأكيد', 'some sizes tracked': 'بعض المقاسات متابعة', 'Added': 'اتضاف'
 };
 let lang = load('lang', 'en');
 const t = s => lang === 'ar' && AR[s] || s;
@@ -41,6 +41,7 @@ function data() {
     if (o.type === 'sale') { d.sales.push({ ...structuredClone(o), status: 'Done', waiting: true }); o.lines.forEach(l => move(l, -1)); }
     if (o.type === 'cancel') { const s = d.sales.find(x => x.id === o.saleId); if (s && s.status !== 'Cancelled') { s.status = 'Cancelled'; s.waiting = true; s.lines.forEach(l => move(l, 1)); } }
     if (o.type === 'stock' && by[o.sku]) by[o.sku].left = o.mode === 'add' ? (by[o.sku].left || 0) + o.qty : o.qty;
+    if (o.type === 'untrack') o.skus.forEach(k => { if (by[k]) by[k].left = null; });
     if (o.type === 'product') o.rows.forEach(p => { if (by[p.sku]) by[p.sku].price = p.price; else d.stock.push(by[p.sku] = { ...p, left: null }); });
   }
   return memo = d;
@@ -82,8 +83,9 @@ function status() {
 
 /* ---------- drawing ---------- */
 const photo = p => p.photo ? `<img class="ph" loading="lazy" alt="" src="${h(/^https:\/\//.test(p.photo) ? p.photo : 'photos/' + encodeURIComponent(p.photo))}">` : `<div class="ph">${h(p.name[0] || '')}</div>`;
-const leftText = n => n === null ? t('not counted') : n <= 0 ? t('none left') : `${n} ${t('left')}`;
+const leftText = n => n === null ? t('not tracked') : n <= 0 ? t('none left') : `${n} ${t('left')}`;
 const leftClass = n => n === null ? '' : n <= 0 ? 'out' : n <= data().settings.low ? 'low' : '';
+const tracked = p => p.sizes.filter(s => s.left !== null).map(s => s.sku);
 const sumLeft = p => p.sizes.some(s => s.left === null) ? null : p.sizes.reduce((a, s) => a + Math.max(0, s.left), 0);
 let shown = false;
 // A refresh from the sheet must not wipe what someone is typing.
@@ -94,7 +96,6 @@ function draw() {
   $('#lang').textContent = lang === 'ar' ? 'EN' : 'ع';
   const failed = load('failed', []);
   const top = (!conn ? `<div class="note"><span>${t('Sales are saved on this device only, until you connect the Google Sheet.')}</span><button data-act="settings">${t('Connect')}</button></div>` : '')
-    + (data().settings.dummy && app.tab === 'stock' ? `<div class="note"><span>${t('The stock numbers are dummy for now.')}</span></div>` : '')
     + (problem ? `<div class="note red"><span>${h(t(problem))}</span></div>` : '')
     + failed.map((f, i) => `<div class="note red"><span>${h(f.op.receipt || f.op.sku || f.op.type)} ${t('could not be saved in the sheet')}: ${h(f.error)}</span><button data-unfail="${i}">${t('Hide')}</button></div>`).join('');
   $('#view').innerHTML = top + (app.tab === 'sales' ? sales() : grid());
@@ -103,12 +104,12 @@ function draw() {
 }
 function grid() {
   const cats = [...new Set(products().map(p => p.category).filter(Boolean))];
-  return `<input id="q" type="search" placeholder="${t('Search items')}" aria-label="${t('Search items')}" value="${h(app.q)}"><div class="chips"><button class="chip ${app.cat ? '' : 'on'}" data-cat="">${t('All')}</button>${cats.map(c => `<button class="chip ${app.cat === c ? 'on' : ''}" data-cat="${h(c)}">${h(c)}</button>`).join('')}${app.tab === 'stock' ? `<button class="chip" data-act="new">+ ${t('New item')}</button>` : ''}</div><div class="grid" id="list"></div>`;
+  return `<input id="q" type="search" placeholder="${t('Search items')}" aria-label="${t('Search items')}" value="${h(app.q)}"><div class="chips"><button class="chip ${app.cat ? '' : 'on'}" data-cat="">${t('All')}</button>${cats.map(c => `<button class="chip ${app.cat === c ? 'on' : ''}" data-cat="${h(c)}">${h(c)}</button>`).join('')}${app.tab === 'stock' ? `<button class="chip" data-act="new">+ ${t('New item')}</button>` : ''}</div><div class="grid" id="list"></div>${app.tab === 'stock' && products().some(p => tracked(p).length) ? `<button class="plain" data-act="untrack">${t('Stop tracking all items')}</button>` : ''}`;
 }
 function list() {
   const q = app.q.trim().toLowerCase();
   $('#list').innerHTML = products().filter(p => (!app.cat || p.category === app.cat) && (!q || q.split(/\s+/).every(w => (p.name + ' ' + p.category + ' ' + p.sizes.map(s => s.sku).join(' ')).toLowerCase().includes(w))))
-    .map(p => { const n = sumLeft(p); return `<button class="item" data-item="${h(p.name)}">${photo(p)}<div class="t"><b>${h(p.name)}</b><span>${money(p.sizes[0].price)}</span>${app.tab === 'stock' || n !== null ? `<br><span class="${leftClass(n)}">${leftText(n)}</span>` : ''}</div></button>`; }).join('');
+    .map(p => { const n = sumLeft(p); return `<button class="item" data-item="${h(p.name)}">${photo(p)}<div class="t"><b>${h(p.name)}</b><span>${money(p.sizes[0].price)}</span>${app.tab === 'stock' || n !== null ? `<br><span class="${leftClass(n)}">${n === null && tracked(p).length ? t('some sizes tracked') : leftText(n)}</span>` : ''}</div></button>`; }).join('');
 }
 function cartHtml() {
   if (!cart.lines.length) return `<h2>${t('New sale')}</h2><p class="muted">${t('Tap an item to start')}</p>`;
@@ -211,10 +212,11 @@ function edit(name) {
     open(`<h2>${name ? h(name) : t('New item')}</h2>${name ? '' : `<input id="nm" placeholder="${t('Name')}" aria-label="${t('Name')}" value="${h(nm)}"><input id="ct" list="cats" placeholder="${t('Category')}" aria-label="${t('Category')}" value="${h(cat)}" style="margin-top:8px"><datalist id="cats">${[...new Set(products().map(x => x.category))].map(c => `<option value="${h(c)}">`).join('')}</datalist>`}
     <h3>${t('Price (EGP)')}</h3><input id="pr" inputmode="numeric" aria-label="${t('Price (EGP)')}" value="${price}">
     ${name ? `<div class="chips"><button class="chip ${mode === 'set' ? 'on' : ''}" data-m="set">${t('Count now')}</button><button class="chip ${mode === 'add' ? 'on' : ''}" data-m="add">${t('More arrived')}</button></div>` : '<br>'}
-    <p class="muted">${t(mode === 'set' ? 'Write how many you have now. Leave a size empty to keep it as it is.' : 'Write how many new pieces came in.')}</p>
+    <p class="muted">${t(mode === 'set' ? 'Write how many you have now, and the app starts counting that size. An empty size stays as it is.' : 'Write how many new pieces came in.')}</p>
     ${rows.map(s => `<div class="srow"><b>${h(s.size)}</b><span class="muted ${leftClass(s.left)}">${leftText(s.left)}</span><input inputmode="numeric" data-v="${h(s.size)}" aria-label="${h(s.size)}" placeholder="${mode === 'add' ? '+0' : '-'}" value="${vals[s.size] ?? ''}"></div>`).join('')}
     <h3>${t('Add a size')}</h3><div class="chips wrap" style="padding:0">${SIZES.filter(s => !have.includes(s) && !extra.includes(s)).map(s => `<button class="chip" data-z="${s}">${t(s)}</button>`).join('')}</div>
-    <p class="err" id="ee" hidden></p><button class="main" id="ok">${t('Save')}</button>`);
+    <p class="err" id="ee" hidden></p><button class="main" id="ok">${t('Save')}</button>${tracked(p).length ? `<button class="plain" id="un">${t('Stop tracking this item')}</button>` : ''}`);
+    if ($('#un')) $('#un').onclick = () => { close(); send({ id: uid(), type: 'untrack', skus: tracked(p) }); toast(t('Saved')); };
     const read = () => { const v = int($('#pr').value); price = v === null ? '' : v; if (!name) { nm = $('#nm').value; cat = $('#ct').value; } $('#sheet').querySelectorAll('[data-v]').forEach(i => { const n = int(i.value); if (n === null) delete vals[i.dataset.v]; else vals[i.dataset.v] = n; }); };
     $('#sheet').querySelectorAll('[data-m]').forEach(b => b.onclick = () => { read(); mode = b.dataset.m; show(); });
     $('#sheet').querySelectorAll('[data-z]').forEach(b => b.onclick = () => { read(); extra.push(b.dataset.z); show(); });
@@ -275,6 +277,7 @@ document.addEventListener('click', e => {
   else if (d.act === 'clear') { cart = { lines: [] }; drawCart(); }
   else if (d.act === 'finish') finish(b.closest('#cart,#sheet'));
   else if (d.act === 'backup') backup();
+  else if (d.act === 'untrack') { if (!d.sure) { d.sure = 1; b.textContent = t('Press again to stop tracking'); } else { send({ id: uid(), type: 'untrack', skus: products().flatMap(tracked) }); toast(t('Saved')); } }
 });
 document.addEventListener('input', e => {
   const i = e.target, f = i.dataset.f; if (i.id === 'q') { app.q = i.value; list(); return; } if (!f) return;
