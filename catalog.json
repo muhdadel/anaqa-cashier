@@ -1,0 +1,802 @@
+[
+{
+"sku": "RED-S",
+"product": "Red blazer",
+"category": "Blazers",
+"size": "S",
+"price": 999,
+"photo": "red.webp"
+},
+{
+"sku": "RED-M",
+"product": "Red blazer",
+"category": "Blazers",
+"size": "M",
+"price": 999,
+"photo": "red.webp"
+},
+{
+"sku": "RED-L",
+"product": "Red blazer",
+"category": "Blazers",
+"size": "L",
+"price": 999,
+"photo": "red.webp"
+},
+{
+"sku": "RED-XL",
+"product": "Red blazer",
+"category": "Blazers",
+"size": "XL",
+"price": 999,
+"photo": "red.webp"
+},
+{
+"sku": "RED-2XL",
+"product": "Red blazer",
+"category": "Blazers",
+"size": "2XL",
+"price": 999,
+"photo": "red.webp"
+},
+{
+"sku": "RED-3XL",
+"product": "Red blazer",
+"category": "Blazers",
+"size": "3XL",
+"price": 999,
+"photo": "red.webp"
+},
+{
+"sku": "BLACK-S",
+"product": "Black blazer",
+"category": "Blazers",
+"size": "S",
+"price": 1350,
+"photo": "black.webp"
+},
+{
+"sku": "BLACK-M",
+"product": "Black blazer",
+"category": "Blazers",
+"size": "M",
+"price": 1350,
+"photo": "black.webp"
+},
+{
+"sku": "BLACK-L",
+"product": "Black blazer",
+"category": "Blazers",
+"size": "L",
+"price": 1350,
+"photo": "black.webp"
+},
+{
+"sku": "BLACK-XL",
+"product": "Black blazer",
+"category": "Blazers",
+"size": "XL",
+"price": 1350,
+"photo": "black.webp"
+},
+{
+"sku": "BLACK-2XL",
+"product": "Black blazer",
+"category": "Blazers",
+"size": "2XL",
+"price": 1350,
+"photo": "black.webp"
+},
+{
+"sku": "BLACK-3XL",
+"product": "Black blazer",
+"category": "Blazers",
+"size": "3XL",
+"price": 1350,
+"photo": "black.webp"
+},
+{
+"sku": "BLUE-S",
+"product": "Blue blazer",
+"category": "Blazers",
+"size": "S",
+"price": 999,
+"photo": "blue.webp"
+},
+{
+"sku": "BLUE-M",
+"product": "Blue blazer",
+"category": "Blazers",
+"size": "M",
+"price": 999,
+"photo": "blue.webp"
+},
+{
+"sku": "BLUE-L",
+"product": "Blue blazer",
+"category": "Blazers",
+"size": "L",
+"price": 999,
+"photo": "blue.webp"
+},
+{
+"sku": "BLUE-XL",
+"product": "Blue blazer",
+"category": "Blazers",
+"size": "XL",
+"price": 999,
+"photo": "blue.webp"
+},
+{
+"sku": "BLUE-2XL",
+"product": "Blue blazer",
+"category": "Blazers",
+"size": "2XL",
+"price": 999,
+"photo": "blue.webp"
+},
+{
+"sku": "BLUE-3XL",
+"product": "Blue blazer",
+"category": "Blazers",
+"size": "3XL",
+"price": 999,
+"photo": "blue.webp"
+},
+{
+"sku": "BEIGE-S",
+"product": "Beige blazer",
+"category": "Blazers",
+"size": "S",
+"price": 999,
+"photo": "beige.webp"
+},
+{
+"sku": "BEIGE-M",
+"product": "Beige blazer",
+"category": "Blazers",
+"size": "M",
+"price": 999,
+"photo": "beige.webp"
+},
+{
+"sku": "BEIGE-L",
+"product": "Beige blazer",
+"category": "Blazers",
+"size": "L",
+"price": 999,
+"photo": "beige.webp"
+},
+{
+"sku": "BEIGE-XL",
+"product": "Beige blazer",
+"category": "Blazers",
+"size": "XL",
+"price": 999,
+"photo": "beige.webp"
+},
+{
+"sku": "BEIGE-2XL",
+"product": "Beige blazer",
+"category": "Blazers",
+"size": "2XL",
+"price": 999,
+"photo": "beige.webp"
+},
+{
+"sku": "BEIGE-3XL",
+"product": "Beige blazer",
+"category": "Blazers",
+"size": "3XL",
+"price": 999,
+"photo": "beige.webp"
+},
+{
+"sku": "HOTPINK-S",
+"product": "Hot pink blazer",
+"category": "Blazers",
+"size": "S",
+"price": 999,
+"photo": "hotpink.webp"
+},
+{
+"sku": "HOTPINK-M",
+"product": "Hot pink blazer",
+"category": "Blazers",
+"size": "M",
+"price": 999,
+"photo": "hotpink.webp"
+},
+{
+"sku": "HOTPINK-L",
+"product": "Hot pink blazer",
+"category": "Blazers",
+"size": "L",
+"price": 999,
+"photo": "hotpink.webp"
+},
+{
+"sku": "HOTPINK-3XL",
+"product": "Hot pink blazer",
+"category": "Blazers",
+"size": "3XL",
+"price": 999,
+"photo": "hotpink.webp"
+},
+{
+"sku": "BUTTER-S",
+"product": "Butter yellow blazer",
+"category": "Blazers",
+"size": "S",
+"price": 1450,
+"photo": "butter.webp"
+},
+{
+"sku": "BUTTER-M",
+"product": "Butter yellow blazer",
+"category": "Blazers",
+"size": "M",
+"price": 1450,
+"photo": "butter.webp"
+},
+{
+"sku": "BUTTER-L",
+"product": "Butter yellow blazer",
+"category": "Blazers",
+"size": "L",
+"price": 1450,
+"photo": "butter.webp"
+},
+{
+"sku": "BUTTER-XL",
+"product": "Butter yellow blazer",
+"category": "Blazers",
+"size": "XL",
+"price": 1450,
+"photo": "butter.webp"
+},
+{
+"sku": "BUTTER-2XL",
+"product": "Butter yellow blazer",
+"category": "Blazers",
+"size": "2XL",
+"price": 1450,
+"photo": "butter.webp"
+},
+{
+"sku": "BUTTER-3XL",
+"product": "Butter yellow blazer",
+"category": "Blazers",
+"size": "3XL",
+"price": 1450,
+"photo": "butter.webp"
+},
+{
+"sku": "LINENSTRIPE-S",
+"product": "Linen off white striped blazer",
+"category": "Blazers",
+"size": "S",
+"price": 1550,
+"photo": "linenstripe.webp"
+},
+{
+"sku": "LINENSTRIPE-M",
+"product": "Linen off white striped blazer",
+"category": "Blazers",
+"size": "M",
+"price": 1550,
+"photo": "linenstripe.webp"
+},
+{
+"sku": "LINENSTRIPE-L",
+"product": "Linen off white striped blazer",
+"category": "Blazers",
+"size": "L",
+"price": 1550,
+"photo": "linenstripe.webp"
+},
+{
+"sku": "LINENSTRIPE-XL",
+"product": "Linen off white striped blazer",
+"category": "Blazers",
+"size": "XL",
+"price": 1550,
+"photo": "linenstripe.webp"
+},
+{
+"sku": "LINENSTRIPE-2XL",
+"product": "Linen off white striped blazer",
+"category": "Blazers",
+"size": "2XL",
+"price": 1550,
+"photo": "linenstripe.webp"
+},
+{
+"sku": "LINENSTRIPE-3XL",
+"product": "Linen off white striped blazer",
+"category": "Blazers",
+"size": "3XL",
+"price": 1550,
+"photo": "linenstripe.webp"
+},
+{
+"sku": "WINTERPINK-M",
+"product": "Winter classic pink blazer",
+"category": "Blazers",
+"size": "M",
+"price": 1350,
+"photo": "winterpink.webp"
+},
+{
+"sku": "WINTERPINK-L",
+"product": "Winter classic pink blazer",
+"category": "Blazers",
+"size": "L",
+"price": 1350,
+"photo": "winterpink.webp"
+},
+{
+"sku": "WINTERPINK-XL",
+"product": "Winter classic pink blazer",
+"category": "Blazers",
+"size": "XL",
+"price": 1350,
+"photo": "winterpink.webp"
+},
+{
+"sku": "WINTERPINK-2XL",
+"product": "Winter classic pink blazer",
+"category": "Blazers",
+"size": "2XL",
+"price": 1350,
+"photo": "winterpink.webp"
+},
+{
+"sku": "WINTERPINK-3XL",
+"product": "Winter classic pink blazer",
+"category": "Blazers",
+"size": "3XL",
+"price": 1350,
+"photo": "winterpink.webp"
+},
+{
+"sku": "WINTERCAFFE-M",
+"product": "Winter classic caffe blazer",
+"category": "Blazers",
+"size": "M",
+"price": 1350,
+"photo": "wintercaffe.webp"
+},
+{
+"sku": "WINTERCAFFE-L",
+"product": "Winter classic caffe blazer",
+"category": "Blazers",
+"size": "L",
+"price": 1350,
+"photo": "wintercaffe.webp"
+},
+{
+"sku": "WINTERCAFFE-XL",
+"product": "Winter classic caffe blazer",
+"category": "Blazers",
+"size": "XL",
+"price": 1350,
+"photo": "wintercaffe.webp"
+},
+{
+"sku": "WINTERCAFFE-2XL",
+"product": "Winter classic caffe blazer",
+"category": "Blazers",
+"size": "2XL",
+"price": 1350,
+"photo": "wintercaffe.webp"
+},
+{
+"sku": "WINTERCAFFE-3XL",
+"product": "Winter classic caffe blazer",
+"category": "Blazers",
+"size": "3XL",
+"price": 1350,
+"photo": "wintercaffe.webp"
+},
+{
+"sku": "EMBCAFFE-S",
+"product": "Caffe embroidered blazer",
+"category": "Blazers",
+"size": "S",
+"price": 1850,
+"photo": "embcaffe.webp"
+},
+{
+"sku": "EMBCAFFE-M",
+"product": "Caffe embroidered blazer",
+"category": "Blazers",
+"size": "M",
+"price": 1850,
+"photo": "embcaffe.webp"
+},
+{
+"sku": "EMBCAFFE-L",
+"product": "Caffe embroidered blazer",
+"category": "Blazers",
+"size": "L",
+"price": 1850,
+"photo": "embcaffe.webp"
+},
+{
+"sku": "EMBCAFFE-XL",
+"product": "Caffe embroidered blazer",
+"category": "Blazers",
+"size": "XL",
+"price": 1850,
+"photo": "embcaffe.webp"
+},
+{
+"sku": "EMBCAFFE-2XL",
+"product": "Caffe embroidered blazer",
+"category": "Blazers",
+"size": "2XL",
+"price": 1850,
+"photo": "embcaffe.webp"
+},
+{
+"sku": "EMBCAFFE-3XL",
+"product": "Caffe embroidered blazer",
+"category": "Blazers",
+"size": "3XL",
+"price": 1850,
+"photo": "embcaffe.webp"
+},
+{
+"sku": "TWPINK-M",
+"product": "Tweed pink blazer",
+"category": "Tweed",
+"size": "M",
+"price": 1650,
+"photo": "twpink.webp"
+},
+{
+"sku": "TWPINK-L",
+"product": "Tweed pink blazer",
+"category": "Tweed",
+"size": "L",
+"price": 1650,
+"photo": "twpink.webp"
+},
+{
+"sku": "TWPINK-XL",
+"product": "Tweed pink blazer",
+"category": "Tweed",
+"size": "XL",
+"price": 1650,
+"photo": "twpink.webp"
+},
+{
+"sku": "TWPINK-2XL",
+"product": "Tweed pink blazer",
+"category": "Tweed",
+"size": "2XL",
+"price": 1650,
+"photo": "twpink.webp"
+},
+{
+"sku": "TWBLACK-M",
+"product": "Tweed soiree black blazer",
+"category": "Tweed",
+"size": "M",
+"price": 1650,
+"photo": "twblack.webp"
+},
+{
+"sku": "TWBLACK-L",
+"product": "Tweed soiree black blazer",
+"category": "Tweed",
+"size": "L",
+"price": 1650,
+"photo": "twblack.webp"
+},
+{
+"sku": "TWBLACK-XL",
+"product": "Tweed soiree black blazer",
+"category": "Tweed",
+"size": "XL",
+"price": 1650,
+"photo": "twblack.webp"
+},
+{
+"sku": "TWBLACK-2XL",
+"product": "Tweed soiree black blazer",
+"category": "Tweed",
+"size": "2XL",
+"price": 1650,
+"photo": "twblack.webp"
+},
+{
+"sku": "TWGRAY-M",
+"product": "Tweed gray blazer",
+"category": "Tweed",
+"size": "M",
+"price": 1650,
+"photo": "twgray.webp"
+},
+{
+"sku": "TWGRAY-L",
+"product": "Tweed gray blazer",
+"category": "Tweed",
+"size": "L",
+"price": 1650,
+"photo": "twgray.webp"
+},
+{
+"sku": "TWGRAY-XL",
+"product": "Tweed gray blazer",
+"category": "Tweed",
+"size": "XL",
+"price": 1650,
+"photo": "twgray.webp"
+},
+{
+"sku": "TWGRAY-2XL",
+"product": "Tweed gray blazer",
+"category": "Tweed",
+"size": "2XL",
+"price": 1650,
+"photo": "twgray.webp"
+},
+{
+"sku": "TWWHITE-M",
+"product": "Tweed off white blazer",
+"category": "Tweed",
+"size": "M",
+"price": 1650,
+"photo": "twwhite.webp"
+},
+{
+"sku": "TWWHITE-L",
+"product": "Tweed off white blazer",
+"category": "Tweed",
+"size": "L",
+"price": 1650,
+"photo": "twwhite.webp"
+},
+{
+"sku": "TWWHITE-XL",
+"product": "Tweed off white blazer",
+"category": "Tweed",
+"size": "XL",
+"price": 1650,
+"photo": "twwhite.webp"
+},
+{
+"sku": "TWWHITE-2XL",
+"product": "Tweed off white blazer",
+"category": "Tweed",
+"size": "2XL",
+"price": 1650,
+"photo": "twwhite.webp"
+},
+{
+"sku": "SUITBLACK-S",
+"product": "Black suit",
+"category": "Suits",
+"size": "S",
+"price": 1999,
+"photo": "suitblack.webp"
+},
+{
+"sku": "SUITBLACK-M",
+"product": "Black suit",
+"category": "Suits",
+"size": "M",
+"price": 1999,
+"photo": "suitblack.webp"
+},
+{
+"sku": "SUITBLACK-L",
+"product": "Black suit",
+"category": "Suits",
+"size": "L",
+"price": 1999,
+"photo": "suitblack.webp"
+},
+{
+"sku": "SUITBLACK-2XL",
+"product": "Black suit",
+"category": "Suits",
+"size": "2XL",
+"price": 1999,
+"photo": "suitblack.webp"
+},
+{
+"sku": "SUITBURG-S",
+"product": "Burgundy suit",
+"category": "Suits",
+"size": "S",
+"price": 1999,
+"photo": "suitburg.webp"
+},
+{
+"sku": "SUITBURG-M",
+"product": "Burgundy suit",
+"category": "Suits",
+"size": "M",
+"price": 1999,
+"photo": "suitburg.webp"
+},
+{
+"sku": "SUITBURG-L",
+"product": "Burgundy suit",
+"category": "Suits",
+"size": "L",
+"price": 1999,
+"photo": "suitburg.webp"
+},
+{
+"sku": "SUITBURG-XL",
+"product": "Burgundy suit",
+"category": "Suits",
+"size": "XL",
+"price": 1999,
+"photo": "suitburg.webp"
+},
+{
+"sku": "SUITBURG-2XL",
+"product": "Burgundy suit",
+"category": "Suits",
+"size": "2XL",
+"price": 1999,
+"photo": "suitburg.webp"
+},
+{
+"sku": "SUITCOFFEE-S",
+"product": "Coffee suit",
+"category": "Suits",
+"size": "S",
+"price": 1999,
+"photo": "suitcoffee.webp"
+},
+{
+"sku": "SUITCOFFEE-M",
+"product": "Coffee suit",
+"category": "Suits",
+"size": "M",
+"price": 1999,
+"photo": "suitcoffee.webp"
+},
+{
+"sku": "SUITCOFFEE-L",
+"product": "Coffee suit",
+"category": "Suits",
+"size": "L",
+"price": 1999,
+"photo": "suitcoffee.webp"
+},
+{
+"sku": "SUITCOFFEE-XL",
+"product": "Coffee suit",
+"category": "Suits",
+"size": "XL",
+"price": 1999,
+"photo": "suitcoffee.webp"
+},
+{
+"sku": "SUITCOFFEE-2XL",
+"product": "Coffee suit",
+"category": "Suits",
+"size": "2XL",
+"price": 1999,
+"photo": "suitcoffee.webp"
+},
+{
+"sku": "SUITPREMLINEN-S",
+"product": "Premium linen suit",
+"category": "Suits",
+"size": "S",
+"price": 2350,
+"photo": "suitpremlinen.webp"
+},
+{
+"sku": "SUITPREMLINEN-M",
+"product": "Premium linen suit",
+"category": "Suits",
+"size": "M",
+"price": 2350,
+"photo": "suitpremlinen.webp"
+},
+{
+"sku": "SUITPREMLINEN-L",
+"product": "Premium linen suit",
+"category": "Suits",
+"size": "L",
+"price": 2350,
+"photo": "suitpremlinen.webp"
+},
+{
+"sku": "SUITPREMLINEN-XL",
+"product": "Premium linen suit",
+"category": "Suits",
+"size": "XL",
+"price": 2350,
+"photo": "suitpremlinen.webp"
+},
+{
+"sku": "SUITPREMLINEN-2XL",
+"product": "Premium linen suit",
+"category": "Suits",
+"size": "2XL",
+"price": 2350,
+"photo": "suitpremlinen.webp"
+},
+{
+"sku": "SUITLINEN-M",
+"product": "Linen suit",
+"category": "Suits",
+"size": "M",
+"price": 999,
+"photo": "suitlinen.webp"
+},
+{
+"sku": "SUITLINEN-L",
+"product": "Linen suit",
+"category": "Suits",
+"size": "L",
+"price": 999,
+"photo": "suitlinen.webp"
+},
+{
+"sku": "SUITLINEN-XL",
+"product": "Linen suit",
+"category": "Suits",
+"size": "XL",
+"price": 999,
+"photo": "suitlinen.webp"
+},
+{
+"sku": "SUITLINEN-2XL",
+"product": "Linen suit",
+"category": "Suits",
+"size": "2XL",
+"price": 999,
+"photo": "suitlinen.webp"
+},
+{
+"sku": "PANTS-M",
+"product": "Formal pants",
+"category": "Trousers",
+"size": "M",
+"price": 750,
+"photo": "pants.webp"
+},
+{
+"sku": "PANTS-L",
+"product": "Formal pants",
+"category": "Trousers",
+"size": "L",
+"price": 750,
+"photo": "pants.webp"
+},
+{
+"sku": "PANTS-XL",
+"product": "Formal pants",
+"category": "Trousers",
+"size": "XL",
+"price": 750,
+"photo": "pants.webp"
+},
+{
+"sku": "PANTS-2XL",
+"product": "Formal pants",
+"category": "Trousers",
+"size": "2XL",
+"price": 750,
+"photo": "pants.webp"
+},
+{
+"sku": "PANTS-3XL",
+"product": "Formal pants",
+"category": "Trousers",
+"size": "3XL",
+"price": 750,
+"photo": "pants.webp"
+}
+]

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer"><title>Anaqa receipt</title><meta property="og:title" content="Anaqa receipt · إيصال أناقة"><meta property="og:image" content="https://muhdadel.github.io/anaqa-cashier/icon-512.png">
+<link rel="icon" href="../icon-192.png"><link rel="stylesheet" href="../style.css"></head>
+<body class="rpage"><main><canvas id="c" hidden></canvas><img id="img" alt="Receipt"><p id="bad" hidden>This receipt link is not complete. Please ask Anaqa to send it again.<br>الرابط ناقص. يرجى التواصل مع أناقة لإرساله مرة تانية.</p>
+<button class="main" id="get" hidden>Download PDF · تحميل الإيصال</button></main>
+<script src="../receipt.js"></script><script>
+(async () => {
+  try {
+    const { sale, set } = Receipt.unpack(location.hash.slice(1));
+    const c = await Receipt.canvas(sale, set); document.getElementById('img').src = c.toDataURL('image/png');
+    const f = await Receipt.pdf(sale, set), b = document.getElementById('get'); b.hidden = false; b.onclick = () => Receipt.save(f);
+  } catch (e) { document.getElementById('bad').hidden = false; document.getElementById('img').remove(); }
+})();
+</script></body></html>
