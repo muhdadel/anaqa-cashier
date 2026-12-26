@@ -17,7 +17,7 @@ const AR = {
   'Sales are saved on this device only, until you connect the Google Sheet.': 'المبيعات محفوظة على الجهاز ده بس، لحد ما توصّل جوجل شيت.', Connect: 'وصّل',
   Size: 'المقاس', Quantity: 'الكمية', 'Price for one': 'سعر القطعة', 'Add to sale': 'أضف للبيع', left: 'فاضل', 'not tracked': 'من غير عدد', 'none left': 'خلص', 'The stock says this size is finished. You can still sell it if you have it.': 'المخزون بيقول إن المقاس ده خلص. لو القطعة معاك تقدر تبيعها.',
   'New sale': 'بيع جديد', 'Tap an item to start': 'دوس على قطعة عشان تبدأ', 'Discount (EGP)': 'خصم (جنيه)', Payment: 'طريقة الدفع', Customer: 'العميل', 'WhatsApp number': 'رقم الواتساب', Name: 'الاسم', 'Note (optional)': 'ملاحظة (اختياري)', Subtotal: 'المجموع', Total: 'الإجمالي', Discount: 'الخصم', 'Finish sale': 'تم البيع', 'Choose how they paid': 'اختار طريقة الدفع', 'Check the number. Example: 01012345678': 'راجع الرقم. مثال: 01012345678', 'The discount is more than the total': 'الخصم أكبر من الإجمالي', Clear: 'امسح الكل', View: 'عرض', pieces: 'قطعة',
-  'Sale saved': 'البيع اتسجل', 'Send receipt on WhatsApp': 'ابعت الإيصال على واتساب', 'Send the PDF file': 'ابعت ملف الـ PDF', 'Download the PDF file': 'نزّل ملف الـ PDF', 'Opens the customer\'s chat with the receipt link written. Press send there.': 'بيفتح شات العميل والرابط مكتوب. دوس إرسال هناك.', 'No WhatsApp number was written for this sale.': 'مفيش رقم واتساب مكتوب للبيع ده.', Close: 'قفل',
+  'Sale saved': 'البيع اتسجل', 'Send receipt on WhatsApp': 'ابعت الإيصال على واتساب', 'Preparing the receipt...': 'بنجهّز الإيصال...', 'Send the PDF file': 'ابعت ملف الـ PDF', 'Download the PDF file': 'نزّل ملف الـ PDF', 'Opens the customer\'s chat with the receipt link written. Press send there.': 'بيفتح شات العميل والرابط مكتوب. دوس إرسال هناك.', 'No WhatsApp number was written for this sale.': 'مفيش رقم واتساب مكتوب للبيع ده.', Close: 'قفل',
   Today: 'النهارده', Receipts: 'إيصالات', 'Pieces sold': 'قطع مباعة', 'No sales yet': 'لسه مفيش مبيعات', 'Download a backup': 'نزّل نسخة احتياطية', 'Cancel this sale': 'الغي البيع', 'Press again to cancel the sale': 'دوس تاني عشان تلغي البيع', Cancelled: 'ملغي', 'The sale is cancelled and the pieces are back in stock': 'البيع اتلغى والقطع رجعت المخزون', waiting: 'مستني', 'Older sales are in the Google Sheet.': 'المبيعات الأقدم في جوجل شيت.',
   'New item': 'قطعة جديدة', 'Count now': 'العدد دلوقتي', 'More arrived': 'وصل جديد', 'Write how many you have now, and the app starts counting that size. An empty size stays as it is.': 'اكتب معاك كام دلوقتي والعدد هيتابع من هنا. المقاس الفاضي بيفضل زي ما هو.', 'Write how many new pieces came in.': 'اكتب وصل كام قطعة جديدة.', 'Add a size': 'أضف مقاس', Save: 'احفظ', 'Price (EGP)': 'السعر (جنيه)', Category: 'النوع', 'Write a name, a price and at least one size': 'اكتب الاسم والسعر ومقاس واحد على الأقل', 'This item is already in stock': 'القطعة دي موجودة في المخزون', 'One size': 'مقاس واحد',
   'Google Sheet': 'جوجل شيت', 'Web app link from Google': 'رابط الـ Web app من جوجل', Password: 'كلمة السر', 'Connected. Every sale goes to the sheet.': 'متوصل. كل بيع بيروح للشيت.', 'Copy a link for another phone or PC': 'انسخ رابط لموبايل أو كمبيوتر تاني', 'Copied. Send it only to people who work the cashier.': 'اتنسخ. ابعته بس للي شغالين على الكاشير.', Disconnect: 'افصل', 'Connect this device to the Anaqa sheet?': 'توصّل الجهاز ده بشيت أناقة؟', 'WhatsApp on this computer': 'واتساب على الكمبيوتر ده', 'In the browser': 'في المتصفح', 'WhatsApp app': 'برنامج واتساب', 'Get the sheet script': 'افتح كود الشيت',
@@ -52,8 +52,8 @@ function products() {
 }
 function send(...ops) { keep('queue', [...queue(), ...ops]); memo = null; draw(); sync(); }
 
-async function call(c, ops) {
-  const r = await fetch(c.u, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key: c.k, ops }), signal: AbortSignal.timeout(45000) });
+async function call(c, ops, receipt) {
+  const r = await fetch(c.u, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key: c.k, ops, receipt }), signal: AbortSignal.timeout(45000) });
   const txt = await r.text(); let j;
   try { j = JSON.parse(txt); } catch { throw Object.assign(new Error('answer'), { known: 'Google did not answer as expected. In Deploy, check that "Who has access" is Anyone.' }); }
   if (!j.ok) throw Object.assign(new Error(j.error), { known: j.error === 'wrong-password' ? 'This is not the password chosen the first time.' : j.error === 'short-password' ? 'The password needs at least 6 letters or numbers.' : j.error });
@@ -180,16 +180,31 @@ function finish(box) {
   cart = { lines: [] }; close(); send(op); receipt(op.id, true);
 }
 
+// Asks the sheet's script to keep the PDF on Google Drive. Gives '' when that is not possible in time, and the link that needs no Drive is used.
+async function driveLink(id, file) {
+  const end = Date.now() + 15000, saved = () => data().sales.find(x => x.id === id) || {};
+  while (conn && online && saved().waiting && Date.now() < end) await new Promise(r => setTimeout(r, 300));
+  if (!conn || !online || saved().waiting) return '';
+  if (saved().link) return saved().link;
+  try {
+    const b = new Uint8Array(await file.arrayBuffer()); let str = ''; for (let i = 0; i < b.length; i += 8192) str += String.fromCharCode(...b.subarray(i, i + 8192));
+    const j = await Promise.race([call(conn, [], { id, pdf: btoa(str) }), new Promise((_, no) => setTimeout(no, Math.max(3000, end - Date.now())))]);
+    const s = remote.sales.find(x => x.id === id); if (s) { s.link = j.link; keep('remote', remote); memo = null; }
+    return /^https:\/\/drive\.google\.com\//.test(j.link) ? j.link : '';
+  } catch { return ''; }
+}
+
 async function receipt(id, fresh) {
   const s = data().sales.find(x => x.id === id), set = data().settings; if (!s) return;
   const mobile = phoneOnly();
   open(`<div class="done"><h2>${fresh ? '✓ ' + t('Sale saved') : h(s.receipt)}</h2><b style="font-size:24px">${money(Receipt.totals(s).total)}</b>
-  ${s.phone ? `<button class="main wa" id="wa">${t('Send receipt on WhatsApp')}</button><p class="muted" style="margin-top:6px">${t("Opens the customer's chat with the receipt link written. Press send there.")}</p>` : `<p class="muted" style="margin-top:8px">${t('No WhatsApp number was written for this sale.')}</p>`}
+  ${s.phone ? `<button class="main wa" id="wa" disabled>${t('Preparing the receipt...')}</button><p class="muted" style="margin-top:6px">${t("Opens the customer's chat with the receipt link written. Press send there.")}</p>` : `<p class="muted" style="margin-top:8px">${t('No WhatsApp number was written for this sale.')}</p>`}
   <button class="second" id="pdf" disabled>${t('Download the PDF file')}</button>
   ${fresh ? `<button class="second" data-act="close">${t('New sale')}</button>` : ''}<div id="pic"></div>
   ${!fresh && s.status !== 'Cancelled' ? `<button class="second danger" id="void">${t('Cancel this sale')}</button>` : ''}</div>`);
+  let drive = '';
   if (s.phone) $('#wa').onclick = () => {
-    const link = new URL('r/', location.href.split(/[?#]/)[0]).href + '#' + Receipt.pack(s, set);
+    const link = drive || new URL('r/', location.href.split(/[?#]/)[0]).href + '#' + Receipt.pack(s, set);
     let m = set.message.replace(/\{name\}/g, s.name || '').replace(/\{total\}/g, money(Receipt.totals(s).total)).replace(/\{receipt\}/g, s.receipt).replace(/[ \t]+$/gm, '');
     m = m.includes('{link}') ? m.replace(/\{link\}/g, () => link) : m + '\n' + link;
     const n = waNumber(s.phone), q = encodeURIComponent(m);
@@ -199,7 +214,8 @@ async function receipt(id, fresh) {
   };
   if ($('#void')) $('#void').onclick = e => { const b = e.target; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = t('Press again to cancel the sale'); return; } close(); send({ id: uid(), type: 'cancel', saleId: s.id }); toast(t('The sale is cancelled and the pieces are back in stock')); };
   const here = $('#pic'), c = await Receipt.canvas(s, set), file = await Receipt.pdf(s, set); if (!here.isConnected) return;
-  here.append(c); const b = $('#pdf'), share = mobile && navigator.canShare && navigator.canShare({ files: [file] });
+  here.append(c); if (s.phone) { const w = $('#wa'); (s.status === 'Cancelled' ? Promise.resolve('') : driveLink(id, file)).then(l => { drive = l; w.disabled = false; w.textContent = t('Send receipt on WhatsApp'); }); }
+  const b = $('#pdf'), share = mobile && navigator.canShare && navigator.canShare({ files: [file] });
   b.disabled = false; if (share) b.textContent = t('Send the PDF file');
   b.onclick = () => share ? navigator.share({ files: [file] }).catch(e => { if (e.name !== 'AbortError') Receipt.save(file); }) : Receipt.save(file);
 }

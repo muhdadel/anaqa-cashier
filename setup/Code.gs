@@ -1,6 +1,6 @@
 /**
  * Anaqa cashier: connects the cashier app to this Google Sheet.
- * Paste it in Extensions > Apps Script, then Deploy > New deployment > Web app
+ * Paste it in Extensions > Apps Script, and appsscript.json over the manifest (Project Settings > Show manifest), then Deploy > New deployment > Web app
  * (Execute as: Me. Who has access: Anyone).
  * The first device that connects chooses the password. It is kept in this project's script properties,
  * not in the sheet or in this code. To change it: Project Settings > Script properties > delete PASSWORD.
@@ -22,6 +22,7 @@ function doPost(e) {
 function handle_(req) {
   var key = String(req.key || ''), lock = LockService.getScriptLock();
   if (key.length < 6) return { ok: false, error: 'short-password' };
+  if (req.receipt) return receipt_(req.receipt, key);
   lock.waitLock(25000);
   try {
     var props = PropertiesService.getScriptProperties(), real = props.getProperty('PASSWORD');
@@ -36,6 +37,40 @@ function handle_(req) {
     SpreadsheetApp.flush();
     return { ok: true, results: results, state: state_(ss) };
   } finally { lock.releaseLock(); }
+}
+
+/**
+ * Saves one receipt PDF in a private Drive folder and opens that one file to anyone who has its link.
+ * The permission used (drive.file) reaches only files this script made, not the rest of the Drive.
+ */
+function receipt_(r, key) {
+  var props = PropertiesService.getScriptProperties();
+  if (key !== props.getProperty('PASSWORD')) return { ok: false, error: 'wrong-password' };
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var mine = function (t) { return t.rows.filter(function (x) { return x['Sale ID'] === r.id; }); };
+  var rows = mine(table_(ss, 'Sales', 'Receipt'));
+  if (!rows.length) return { ok: false, error: 'Sale not found in the sheet' };
+  if (rows[0]['Receipt link']) return { ok: true, link: String(rows[0]['Receipt link']) };
+  if (String(r.pdf).length > 3000000) return { ok: false, error: 'The PDF is too large' };
+  var bytes = Utilities.base64Decode(r.pdf);
+  if (bytes[0] !== 37 || bytes[1] !== 80 || bytes[2] !== 68 || bytes[3] !== 70) return { ok: false, error: 'Not a PDF' };
+  var name = 'Anaqa-' + String(rows[0]['Receipt']).replace(/[^\w-]/g, '') + '.pdf', blob = Utilities.newBlob(bytes, 'application/pdf', name);
+  var folder = props.getProperty('RECEIPTS_FOLDER'), file;
+  var makeFolder = function () {
+    folder = Drive.Files.create({ name: 'Anaqa receipts', mimeType: 'application/vnd.google-apps.folder' }).id;
+    props.setProperty('RECEIPTS_FOLDER', folder);
+  };
+  if (!folder) makeFolder();
+  try { file = Drive.Files.create({ name: name, parents: [folder] }, blob); }
+  catch (err) { makeFolder(); file = Drive.Files.create({ name: name, parents: [folder] }, blob); } // the folder was deleted
+  Drive.Permissions.create({ role: 'reader', type: 'anyone' }, file.id);
+  var link = 'https://drive.google.com/file/d/' + file.id + '/view', lock = LockService.getScriptLock();
+  lock.waitLock(25000);
+  try {
+    var t = table_(ss, 'Sales', 'Receipt');
+    if ('Receipt link' in t.col) mine(t).forEach(function (x) { t.sh.getRange(x._row, t.col['Receipt link'] + 1).setValue(link); });
+  } finally { lock.releaseLock(); }
+  return { ok: true, link: link };
 }
 
 /** Reads a tab by its column titles. Only rows with something in keyCol count. */
@@ -184,7 +219,7 @@ function state_(ss) {
     var x = byId[id];
     if (!x) {
       x = byId[id] = { id: id, receipt: String(r['Receipt']), date: fmt_(r['Date'], 'yyyy-MM-dd'), time: fmt_(r['Time'], 'HH:mm'), pay: String(r['Payment']),
-        name: String(r['Customer']), phone: String(r['WhatsApp']), note: String(r['Note']), status: String(r['Status']), lines: [] };
+        name: String(r['Customer']), phone: String(r['WhatsApp']), note: String(r['Note']), status: String(r['Status']), link: String(r['Receipt link'] || ''), lines: [] };
       sales.push(x);
     }
     x.lines.push({ sku: String(r['Code']), product: String(r['Product']), size: String(r['Size']), qty: Number(r['Quantity']) || 0,

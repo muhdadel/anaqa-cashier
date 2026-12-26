@@ -9,7 +9,7 @@ Plain HTML, CSS and JavaScript, no build step. Sales are saved on the device fir
 
 ## Connect the sheet (once)
 
-1. Open the Google Sheet, then Extensions > Apps Script. Replace what is there with `setup/Code.gs` and save.
+1. Open the Google Sheet, then Extensions > Apps Script. Replace what is there with `setup/Code.gs`. In Project Settings turn on "Show appsscript.json", and replace that file with `setup/appsscript.json`. Save.
 2. Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone. Deploy, and allow access.
 3. Copy the Web app link. In the cashier, press Connect, paste it and choose a password.
 4. For another device: Settings > Copy a link for another phone or PC.
