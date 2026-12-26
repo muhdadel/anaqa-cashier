@@ -22,10 +22,12 @@ function doPost(e) {
 function handle_(req) {
   var key = String(req.key || ''), lock = LockService.getScriptLock();
   if (key.length < 6) return { ok: false, error: 'short-password' };
+  if (closed_()) return { ok: false, error: 'closed' };
   if (req.receipt) return receipt_(req.receipt, key);
-  lock.waitLock(25000);
+  var props = PropertiesService.getScriptProperties(), real = props.getProperty('PASSWORD'), writes = !real || (req.ops && req.ops.length);
+  if (writes) lock.waitLock(25000); // one device writes at a time; reading does not wait
   try {
-    var props = PropertiesService.getScriptProperties(), real = props.getProperty('PASSWORD');
+    real = props.getProperty('PASSWORD');
     if (!real) props.setProperty('PASSWORD', real = key);
     if (key !== real) return { ok: false, error: 'wrong-password' };
     var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -34,9 +36,16 @@ function handle_(req) {
       try { OPS[op.type](ss, op); return { id: op.id, ok: true }; }
       catch (err) { return { id: op.id, ok: false, error: String(err && err.message || err) }; }
     });
-    SpreadsheetApp.flush();
+    if (writes) SpreadsheetApp.flush();
     return { ok: true, results: results, state: state_(ss) };
-  } finally { lock.releaseLock(); }
+  } finally { if (writes) lock.releaseLock(); }
+}
+
+/** "Cashier open" = No in the Settings tab stops every device from reading and writing. */
+function closed_() {
+  return SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Settings').getDataRange().getValues().some(function (r) {
+    return String(r[0]).trim() === 'Cashier open' && String(r[1]).trim().toLowerCase() === 'no';
+  });
 }
 
 /**

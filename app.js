@@ -20,14 +20,15 @@ const AR = {
   'Sale saved': 'البيع اتسجل', 'Send receipt on WhatsApp': 'ابعت الإيصال على واتساب', 'Preparing the receipt...': 'بنجهّز الإيصال...', 'Send the PDF file': 'ابعت ملف الـ PDF', 'Download the PDF file': 'نزّل ملف الـ PDF', 'Opens the customer\'s chat with the receipt link written. Press send there.': 'بيفتح شات العميل والرابط مكتوب. دوس إرسال هناك.', 'No WhatsApp number was written for this sale.': 'مفيش رقم واتساب مكتوب للبيع ده.', Close: 'قفل',
   Today: 'النهارده', Receipts: 'إيصالات', 'Pieces sold': 'قطع مباعة', 'No sales yet': 'لسه مفيش مبيعات', 'Download a backup': 'نزّل نسخة احتياطية', 'Cancel this sale': 'الغي البيع', 'Press again to cancel the sale': 'دوس تاني عشان تلغي البيع', Cancelled: 'ملغي', 'The sale is cancelled and the pieces are back in stock': 'البيع اتلغى والقطع رجعت المخزون', waiting: 'مستني', 'Older sales are in the Google Sheet.': 'المبيعات الأقدم في جوجل شيت.',
   'New item': 'قطعة جديدة', 'Count now': 'العدد دلوقتي', 'More arrived': 'وصل جديد', 'Write how many you have now, and the app starts counting that size. An empty size stays as it is.': 'اكتب معاك كام دلوقتي والعدد هيتابع من هنا. المقاس الفاضي بيفضل زي ما هو.', 'Write how many new pieces came in.': 'اكتب وصل كام قطعة جديدة.', 'Add a size': 'أضف مقاس', Save: 'احفظ', 'Price (EGP)': 'السعر (جنيه)', Category: 'النوع', 'Write a name, a price and at least one size': 'اكتب الاسم والسعر ومقاس واحد على الأقل', 'This item is already in stock': 'القطعة دي موجودة في المخزون', 'One size': 'مقاس واحد',
-  'Google Sheet': 'جوجل شيت', 'Web app link from Google': 'رابط الـ Web app من جوجل', Password: 'كلمة السر', 'Connected. Every sale goes to the sheet.': 'متوصل. كل بيع بيروح للشيت.', 'Copy a link for another phone or PC': 'انسخ رابط لموبايل أو كمبيوتر تاني', 'Copied. Send it only to people who work the cashier.': 'اتنسخ. ابعته بس للي شغالين على الكاشير.', Disconnect: 'افصل', 'Connect this device to the Anaqa sheet?': 'توصّل الجهاز ده بشيت أناقة؟', 'WhatsApp on this computer': 'واتساب على الكمبيوتر ده', 'In the browser': 'في المتصفح', 'WhatsApp app': 'برنامج واتساب', 'Get the sheet script': 'افتح كود الشيت',
-  'Checking...': 'بنجرب...', 'This does not look like the link. It starts with https://script.google.com/macros/s/ and ends with /exec': 'الرابط مش مظبوط. لازم يبدأ بـ https://script.google.com/macros/s/ وينتهي بـ /exec', 'This is not the password chosen the first time.': 'دي مش كلمة السر اللي اتختارت أول مرة.', 'Google did not answer as expected. In Deploy, check that "Who has access" is Anyone.': 'جوجل مردّش صح. في Deploy اتأكد إن Who has access مكتوب Anyone.', 'No connection. Check the internet and try again.': 'مفيش اتصال. راجع النت وجرّب تاني.', 'could not be saved in the sheet': 'متسجلش في الشيت', Hide: 'إخفاء', 'The password needs at least 6 letters or numbers.': 'كلمة السر لازم ٦ حروف أو أرقام على الأقل.', 'First time: choose a password. Other devices use the same one.': 'أول مرة: اختار كلمة سر. باقي الأجهزة تستخدم نفس الكلمة.', 'Stop tracking this item': 'بطّل متابعة مخزون القطعة دي', 'Stop tracking all items': 'بطّل متابعة كل المخزون', 'Press again to stop tracking': 'دوس تاني للتأكيد', 'some sizes tracked': 'بعض المقاسات متابعة', 'Added': 'اتضاف'
+  'Google Sheet': 'جوجل شيت', 'Web app link from Google': 'رابط الـ Web app من جوجل', Password: 'كلمة السر', 'Connected. Every sale goes to the sheet.': 'متوصل. كل بيع بيروح للشيت.', 'Copy the cashier link': 'انسخ رابط الكاشير', 'Copied. Send it only to people who work the cashier.': 'اتنسخ. ابعته بس للي شغالين على الكاشير.', Disconnect: 'افصل', 'Connect this device to the Anaqa sheet?': 'توصّل الجهاز ده بشيت أناقة؟', 'WhatsApp on this computer': 'واتساب على الكمبيوتر ده', 'In the browser': 'في المتصفح', 'WhatsApp app': 'برنامج واتساب', 'Get the sheet script': 'افتح كود الشيت',
+  'The cashier is closed. New sales wait on this device until it opens.': 'الكاشير مقفول. المبيعات الجديدة هتستنى على الجهاز لحد ما يفتح.', 'Checking...': 'بنجرب...', 'This does not look like the link. It starts with https://script.google.com/macros/s/ and ends with /exec': 'الرابط مش مظبوط. لازم يبدأ بـ https://script.google.com/macros/s/ وينتهي بـ /exec', 'This is not the password chosen the first time.': 'دي مش كلمة السر اللي اتختارت أول مرة.', 'Google did not answer as expected. In Deploy, check that "Who has access" is Anyone.': 'جوجل مردّش صح. في Deploy اتأكد إن Who has access مكتوب Anyone.', 'No connection. Check the internet and try again.': 'مفيش اتصال. راجع النت وجرّب تاني.', 'could not be saved in the sheet': 'متسجلش في الشيت', Hide: 'إخفاء', 'The password needs at least 6 letters or numbers.': 'كلمة السر لازم ٦ حروف أو أرقام على الأقل.', 'First time: choose a password. Other devices use the same one.': 'أول مرة: اختار كلمة سر. باقي الأجهزة تستخدم نفس الكلمة.', 'Stop tracking this item': 'بطّل متابعة مخزون القطعة دي', 'Stop tracking all items': 'بطّل متابعة كل المخزون', 'Press again to stop tracking': 'دوس تاني للتأكيد', 'some sizes tracked': 'بعض المقاسات متابعة', 'Added': 'اتضاف'
 };
 let lang = load('lang', 'en');
 const t = s => lang === 'ar' && AR[s] || s;
 
 /* ---------- data: what the sheet last said, plus what is still waiting to be sent ---------- */
-let conn = load('conn', null), remote = load('remote', null), busy = false, online = true, problem = '';
+const OPEN = !/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && window.ANAQA || null;
+let conn = load('conn', null) || OPEN, remote = load('remote', null), busy = false, online = true, problem = '';
 const DEFAULTS = { shop: 'Anaqa', instagram: Receipt.INSTA, thanks: Receipt.THANKS, message: 'أهلاً {name}\nشكراً لاختيارك أناقة. ده إيصالك:\n{link}', low: 2, pays: ['Cash', 'InstaPay', 'Card', 'Vodafone Cash'] };
 let cart = load('cart', { lines: [] });
 const queue = () => load('queue', []);
@@ -56,7 +57,7 @@ async function call(c, ops, receipt) {
   const r = await fetch(c.u, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key: c.k, ops, receipt }), signal: AbortSignal.timeout(45000) });
   const txt = await r.text(); let j;
   try { j = JSON.parse(txt); } catch { throw Object.assign(new Error('answer'), { known: 'Google did not answer as expected. In Deploy, check that "Who has access" is Anyone.' }); }
-  if (!j.ok) throw Object.assign(new Error(j.error), { known: j.error === 'wrong-password' ? 'This is not the password chosen the first time.' : j.error === 'short-password' ? 'The password needs at least 6 letters or numbers.' : j.error });
+  if (!j.ok) throw Object.assign(new Error(j.error), { known: j.error === 'wrong-password' ? 'This is not the password chosen the first time.' : j.error === 'closed' ? 'The cashier is closed. New sales wait on this device until it opens.' : j.error === 'short-password' ? 'The password needs at least 6 letters or numbers.' : j.error });
   return j;
 }
 let again = false;
@@ -251,6 +252,12 @@ function edit(name) {
 }
 
 const okUrl = u => /^https:\/\/script\.google\.com\/(a\/[^/]+\/)?macros\/s\/[\w-]+\/exec$/.test(u) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /^http:\/\/(localhost|127\.0\.0\.1)[:/]/.test(u);
+// One link opens the cashier already connected: #s=<script id>~<key>. The key lives only in that link, never in this code.
+const cashierLink = c => OPEN && c.u === OPEN.u && c.k === OPEN.k ? location.href.split(/[?#]/)[0] : location.href.split(/[?#]/)[0] + '#s=' + (/^https:\/\/script\.google\.com\/macros\/s\/([\w-]+)\/exec$/.exec(c.u) || [0, encodeURIComponent(c.u)])[1] + '~' + encodeURIComponent(c.k);
+function fromLink() {
+  const m = location.hash.match(/^#s=([^~]+)~(.+)$/); if (!m) return null;
+  try { const u = decodeURIComponent(m[1]), c = { u: /^[\w-]+$/.test(u) ? `https://script.google.com/macros/s/${u}/exec` : u, k: decodeURIComponent(m[2]) }; return okUrl(c.u) ? c : null; } catch { return null; }
+}
 async function connect(u, k, say) {
   u = u.trim(); k = k.trim(); if (!okUrl(u)) return say('This does not look like the link. It starts with https://script.google.com/macros/s/ and ends with /exec');
   say('Checking...');
@@ -259,11 +266,11 @@ async function connect(u, k, say) {
 }
 function settings() {
   const desk = load('desk', 'web');
-  open(`<h2>${t('Settings')}</h2><h3>${t('Google Sheet')}</h3>${conn ? `<p>${t('Connected. Every sale goes to the sheet.')}</p><button class="second" id="cp">${t('Copy a link for another phone or PC')}</button><button class="plain" id="dc">${t('Disconnect')}</button>` : `<input id="cu" placeholder="${t('Web app link from Google')}" aria-label="${t('Web app link from Google')}" dir="ltr"><input id="ck" placeholder="${t('Password')}" aria-label="${t('Password')}" autocomplete="off" dir="ltr" style="margin-top:8px"><p class="muted" style="margin-top:6px">${t('First time: choose a password. Other devices use the same one.')}</p><p class="err" id="ce" hidden></p><button class="main" id="cc">${t('Connect')}</button><p class="muted" style="margin-top:10px"><a href="setup/Code.gs" target="_blank" style="color:inherit">${t('Get the sheet script')}</a></p>`}
+  open(`<h2>${t('Settings')}</h2><h3>${t('Google Sheet')}</h3>${conn ? `<p>${t('Connected. Every sale goes to the sheet.')}</p><button class="second" id="cp">${t('Copy the cashier link')}</button><button class="plain" id="dc">${t('Disconnect')}</button>` : `<input id="cu" placeholder="${t('Web app link from Google')}" aria-label="${t('Web app link from Google')}" dir="ltr"><input id="ck" placeholder="${t('Password')}" aria-label="${t('Password')}" autocomplete="off" dir="ltr" style="margin-top:8px"><p class="muted" style="margin-top:6px">${t('First time: choose a password. Other devices use the same one.')}</p><p class="err" id="ce" hidden></p><button class="main" id="cc">${t('Connect')}</button><p class="muted" style="margin-top:10px"><a href="setup/Code.gs" target="_blank" style="color:inherit">${t('Get the sheet script')}</a></p>`}
   ${phoneOnly() ? '' : `<h3>${t('WhatsApp on this computer')}</h3><div class="chips" style="padding:0"><button class="chip ${desk === 'web' ? 'on' : ''}" data-desk="web">${t('In the browser')}</button><button class="chip ${desk === 'app' ? 'on' : ''}" data-desk="app">${t('WhatsApp app')}</button></div>`}`);
   if ($('#cc')) $('#cc').onclick = () => connect($('#cu').value, $('#ck').value, m => { $('#ce').textContent = t(m); $('#ce').hidden = false; });
-  if ($('#cp')) $('#cp').onclick = async () => { const l = location.href.split(/[?#]/)[0] + '#connect=' + btoa(JSON.stringify(conn)).replace(/=+$/, ''); try { await navigator.clipboard.writeText(l); toast(t('Copied. Send it only to people who work the cashier.')); } catch { prompt('', l); } };
-  if ($('#dc')) $('#dc').onclick = () => { conn = null; keep('conn', null); problem = ''; close(); draw(); };
+  if ($('#cp')) $('#cp').onclick = async () => { const l = cashierLink(conn); try { await navigator.clipboard.writeText(l); toast(t('Copied. Send it only to people who work the cashier.')); } catch { prompt('', l); } };
+  if ($('#dc')) $('#dc').onclick = () => { history.replaceState(null, '', location.pathname); conn = null; keep('conn', null); problem = ''; close(); draw(); };
   $('#sheet').querySelectorAll('[data-desk]').forEach(b => b.onclick = () => { keep('desk', b.dataset.desk); settings(); });
 }
 function backup() {
@@ -306,16 +313,14 @@ document.addEventListener('focusout', () => setTimeout(() => { const a = documen
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sheet').hidden) close(); });
 addEventListener('online', sync); document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
 addEventListener('storage', e => { if (e.key === 'aq.queue' || e.key === 'aq.remote') { remote = load('remote', remote); memo = null; refresh(); } });
-setInterval(() => { if (!document.hidden) sync(); }, 30000);
+setInterval(() => { if (!document.hidden) sync(); }, 45000);
 
 (async () => {
   if (!remote) { remote = { stock: (await (await fetch('catalog.json')).json()).map(s => ({ ...s, left: null })), sales: [], settings: DEFAULTS }; }
   draw();
-  const m = location.hash.match(/^#connect=([\w+/=-]+)$/);
-  if (m) {
-    history.replaceState(null, '', location.pathname);
-    try { const c = JSON.parse(atob(m[1])); if (okUrl(c.u) && !(conn && conn.u === c.u && conn.k === c.k) && confirm(t('Connect this device to the Anaqa sheet?'))) { settings(); await connect(c.u, c.k, x => toast(t(x))); } } catch { }
-  }
+  // The address keeps the key, so a bookmark, a shared page or a home screen icon also opens connected.
+  const c = fromLink();
+  if (c && !(conn && conn.u === c.u && conn.k === c.k) && (!conn || confirm(t('Connect this device to the Anaqa sheet?')))) { conn = c; keep('conn', conn); draw(); }
   sync(); if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });
 })();
 })();
