@@ -202,6 +202,6 @@ function state_(ss) {
     }),
     sales: sales,
     settings: { shop: String(set['Shop name'] || 'Anaqa'), instagram: String(set['Instagram'] || ''), thanks: String(set['Receipt thank-you line'] || ''),
-      message: String(set['WhatsApp message'] || ''), low: Number(set['Low stock alert at']) || 0, pays: pays }
+      message: String(set['WhatsApp message'] || '{link}'), low: Number(set['Low stock alert at']) || 0, pays: pays }
   };
 }
